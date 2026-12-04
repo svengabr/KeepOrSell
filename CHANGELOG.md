@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Simplified Chinese (zhCN) translation, contributed by yefq. Headings use the client's ARKai font there, since Morpheus has no Chinese glyphs; if the font can't be loaded they stay on Morpheus. The alt table knows the Chinese profession names.
+
 ## 0.26.0
 
 - New options section "Baganator groups": turn each KeepOrSell group in Baganator on or off on its own (Quest, Open, Profession, AuctionHouse, Disenchant, For alts, Unstacked). Items of a group that is off stay in Baganator's own categories; KeepOrSell still decides the same way, the tooltip still explains it, and kept items are still never junk. Takes effect right away, without a reload. The "Show groups in Baganator" switch moved into the same section and still turns all groups off at once. Requested on CurseForge.

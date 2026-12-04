@@ -2,6 +2,7 @@
 ## Title: KeepOrSell
 ## Notes: Sorts your bags into keep, auction house and junk for Scrap: quest items, profession reagents, items worth more on the AH. Shows your bag value and destroys the cheapest junk on a click. For Baganator, Auctionator, Scrap and Questie.
 ## Notes-deDE: Sortiert die Taschen in Behalten, Auktionshaus und Schrott für Scrap: Questitems, Berufsmaterial, Items mit AH-Wert. Zeigt den Taschenwert und zerstört per Klick den billigsten Schrott. Für Baganator, Auctionator, Scrap und Questie.
+## Notes-zhCN: 把背包分成保留、拍卖行和交给 Scrap 的垃圾：任务物品、专业材料、拍卖更值钱的物品。显示背包价值，一键摧毁最便宜的垃圾。配合 Baganator、Auctionator、Scrap 和 Questie 使用。
 ## Author: Conoar
 #@debug@
 ## Version: dev

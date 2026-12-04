@@ -96,6 +96,15 @@ class OptionSectionTests(unittest.TestCase):
         english = [s.name for s in self.ns.ProfessionSlots(self.rt.table_from([]), None, "enUS").values()]
         self.assertEqual(english, ["Cooking", "First Aid", "Fishing"])
 
+    def test_profession_slots_in_simplified_chinese(self):
+        names = self.rt.table_from(["裁缝", "烹饪", "毒药"])
+        slots = [(s.name, s.learned, s.icon) for s in self.ns.ProfessionSlots(names, None, "zhCN").values()]
+        self.assertEqual(slots, [("烹饪", True, "Interface\\Icons\\INV_Misc_Food_15"),
+                                 ("急救", False, "Interface\\Icons\\Spell_Holy_SealOfSacrifice"),
+                                 ("钓鱼", False, "Interface\\Icons\\Trade_Fishing"),
+                                 ("裁缝", True, "Interface\\Icons\\Trade_Tailoring"),
+                                 ("毒药", True, "Interface\\Icons\\Trade_BrewPoison")])
+
     def test_only_baganator_groups_need_a_reload(self):
         self.assertEqual([c.key for c in self.controls() if c.reload], ["setSource"])
 
