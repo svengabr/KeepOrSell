@@ -1,6 +1,6 @@
 -- Extends Scrap: whatever KeepOrSell classifies as junk (cheap trade goods, gear the class can never wear).
--- The other way round, Scrap's automatic (its filters, what it learned from sales) never takes an item
--- KeepOrSell keeps. Uses Scrap's public API Scrap:IsJunk(id, bag, slot); the player's own list in Scrap
+-- The other way round, Scrap's automatic (its filters, what it learned from sales, grey items) never takes
+-- an item KeepOrSell keeps or sends to the auction house or to disenchanting. Uses Scrap's public API Scrap:IsJunk(id, bag, slot); the player's own list in Scrap
 -- (Scrap.junk) takes precedence.
 local _, ns = ...
 
@@ -33,8 +33,12 @@ function ns.HookScrap()
     local junk = original(self, id, ...)
     -- explicitly marked as junk or not junk in Scrap by the player
     if not id or (self.junk and self.junk[id] ~= nil) then return junk end
-    -- Scrap's automatic doesn't know what quests or professions need
-    if junk then return not ns.IsKeepVerdict(Verdict(id, ...)) end
+    -- Scrap's automatic doesn't know what quests or professions need, nor what sells better at the
+    -- auction house or as disenchanting materials (Scrap sells every grey item by default)
+    if junk then
+      local verdict = Verdict(id, ...)
+      return not (ns.IsKeepVerdict(verdict) or verdict.kind == "ah" or verdict.kind == "disenchant")
+    end
     if ns.ShouldScrap(id, ...) then return true end
     return junk
   end

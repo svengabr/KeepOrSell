@@ -60,9 +60,24 @@ class ScrapTests(unittest.TestCase):
         self.rt.execute("AUTO[4] = true; KeepOrSellDB.keep = {[4] = true}")
         self.assertFalse(self.is_junk(4))
 
-    def test_scrap_automatic_takes_what_keeporsell_does_not_keep(self):
-        # worth auctioning is no reason to overrule Scrap
+    def test_scrap_automatic_never_sells_what_goes_to_the_auction_house(self):
+        # reported on GitHub (#7): Scrap sold grey Troll Sweat that KeepOrSell put into the AuctionHouse group
         self.rt.execute("AUTO[3] = true")
+        self.assertFalse(self.is_junk(3))
+
+    def test_scrap_automatic_never_sells_what_goes_to_disenchant(self):
+        self.rt.execute("AUTO[3] = true")
+        self.ns.Classify = self.rt.eval("function() return {kind = 'disenchant'} end")
+        self.assertFalse(self.is_junk(3))
+
+    def test_scrap_automatic_takes_what_keeporsell_has_no_group_for(self):
+        # no price known: KeepOrSell has no say, Scrap decides
+        self.rt.execute("AUTO[3] = true")
+        self.ns.Classify = self.rt.eval("function() return {needsPrice = true} end")
+        self.assertTrue(self.is_junk(3))
+
+    def test_scrap_list_of_the_player_beats_the_auction_house(self):
+        self.rt.execute("Scrap.junk[3] = true")
         self.assertTrue(self.is_junk(3))
 
     def test_scrap_list_of_the_player_beats_a_quest_objective(self):
