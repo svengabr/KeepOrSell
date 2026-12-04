@@ -23,7 +23,7 @@ More screenshots are in the gallery on [CurseForge](https://www.curseforge.com/w
 
 Hover an item and the tooltip says which group it's in and why. When KeepOrSell isn't sure, the item stays: without an auction price nothing becomes junk, and green or better gear you can wear never does.
 
-Want to keep something it would sell? **Alt+Right-click** it in your bags.
+Want to keep something it would sell? **Alt+Right-click** it in your bags. Want to get rid of something it keeps, like food you no longer eat? Type `/kos rule`, shift-click the item and add `junk`.
 
 Only want some of the groups? Under `/kos` → Baganator groups you can turn each one off on its own. Its items then stay in Baganator's own categories, and KeepOrSell still decides as before.
 
