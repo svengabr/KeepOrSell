@@ -78,23 +78,25 @@ function ns.SectionControls(id)
   return controls
 end
 
--- Professions by group, each with its icon and its name as the client stores it (English and German):
+-- Professions by group, each with its icon and its name as the client stores it (English, German, Simplified Chinese):
 -- 1 = secondary (everyone can learn them, in this order), 2 = main professions, 3 = class skills
 local PROFESSIONS = {
-  {1, "INV_Misc_Food_15", "Cooking", "Kochkunst"},
-  {1, "Spell_Holy_SealOfSacrifice", "First Aid", "Erste Hilfe"},
-  {1, "Trade_Fishing", "Fishing", "Angeln"},
-  {2, "Trade_Alchemy", "Alchemy", "Alchimie"},
-  {2, "Trade_BlackSmithing", "Blacksmithing", "Schmiedekunst"},
-  {2, "Trade_Engraving", "Enchanting", "Verzauberkunst"},
-  {2, "Trade_Engineering", "Engineering", "Ingenieurskunst"},
-  {2, "Trade_Herbalism", "Herbalism", "Kräuterkunde"},
-  {2, "INV_Misc_ArmorKit_17", "Leatherworking", "Lederverarbeitung"},
-  {2, "Trade_Mining", "Mining", "Bergbau"},
-  {2, "INV_Misc_Pelt_Wolf_01", "Skinning", "Kürschnerei"},
-  {2, "Trade_Tailoring", "Tailoring", "Schneiderei"},
-  {3, "Trade_BrewPoison", "Poisons", "Gifte"},
+  {1, "INV_Misc_Food_15", "Cooking", "Kochkunst", "烹饪"},
+  {1, "Spell_Holy_SealOfSacrifice", "First Aid", "Erste Hilfe", "急救"},
+  {1, "Trade_Fishing", "Fishing", "Angeln", "钓鱼"},
+  {2, "Trade_Alchemy", "Alchemy", "Alchimie", "炼金术"},
+  {2, "Trade_BlackSmithing", "Blacksmithing", "Schmiedekunst", "锻造"},
+  {2, "Trade_Engraving", "Enchanting", "Verzauberkunst", "附魔"},
+  {2, "Trade_Engineering", "Engineering", "Ingenieurskunst", "工程学"},
+  {2, "Trade_Herbalism", "Herbalism", "Kräuterkunde", "草药学"},
+  {2, "INV_Misc_ArmorKit_17", "Leatherworking", "Lederverarbeitung", "制皮"},
+  {2, "Trade_Mining", "Mining", "Bergbau", "采矿"},
+  {2, "INV_Misc_Pelt_Wolf_01", "Skinning", "Kürschnerei", "剥皮"},
+  {2, "Trade_Tailoring", "Tailoring", "Schneiderei", "裁缝"},
+  {3, "Trade_BrewPoison", "Poisons", "Gifte", "毒药"},
 }
+-- The column of PROFESSIONS that holds a locale's names; any other locale shows the English ones
+local NAME_COLUMN = {enUS = 3, deDE = 4, zhCN = 5}
 local BY_NAME = {} -- name -> {group, icon, position}
 for position, entry in ipairs(PROFESSIONS) do
   for i = 3, #entry do BY_NAME[entry[i]] = {group = entry[1], icon = entry[2], position = position} end
@@ -122,8 +124,11 @@ function ns.ProfessionSlots(names, icons, locale)
   local slots, shown = {}, {}
   for _, entry in ipairs(PROFESSIONS) do
     if entry[1] == 1 then
-      local name = have[entry[3]] and entry[3] or have[entry[4]] and entry[4]
-        or (locale == "deDE" and entry[4] or entry[3])
+      local name
+      for i = 3, #entry do
+        if have[entry[i]] then name = entry[i] break end
+      end
+      name = name or entry[NAME_COLUMN[locale] or 3]
       shown[name] = true
       table.insert(slots, Slot(name, have[name] == true))
     end
