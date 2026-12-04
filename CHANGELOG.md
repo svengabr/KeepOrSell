@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.26.0
+
+- New options section "Baganator groups": turn each KeepOrSell group in Baganator on or off on its own (Quest, Open, Profession, AuctionHouse, Disenchant, For alts, Unstacked). Items of a group that is off stay in Baganator's own categories; KeepOrSell still decides the same way, the tooltip still explains it, and kept items are still never junk. Takes effect right away, without a reload. The "Show groups in Baganator" switch moved into the same section and still turns all groups off at once. Requested on CurseForge.
+
+## 0.25.1
+
+- Scrap no longer sells what KeepOrSell keeps when only Scrap's own automatic calls it junk ("Automatic Optimization", which learns from your sales, or filters like "Low Consumables"). This covers items for quests and professions, items for alts, keep marks, class items, tools, equipment sets, usable quest rewards and keys. Items you put on Scrap's junk list yourself are still sold. Reported on CurseForge with a quest fish (Darkshore Grouper).
+
+## 0.25.0
+
+- Forever Ledger as a price source (0.29 or newer): KeepOrSell reads the prices of your own Forever Ledger scans, next to Auctionator or instead of it. With both, the more recent price counts; from the same day Auctionator's does. The tooltip marks Forever Ledger prices with "(Forever Ledger)". "Maximum price age" applies to them, and they are shared in the group. Forever Ledger's prices are per item, so gear with random stats ("of the Eagle") gets the price of its cheapest version. Grey and white gear without an auction price counts as not worth auctioning after a full scan with Forever Ledger. Requested on CurseForge.
+
+## 0.24.0
+
+- The addon's creator has a "KeepOrSell Creator" line in the tooltip.
+
+## 0.23.0
+
+- Fix: items in the reagent bag were left out of the bag scan, so the bag value line showed no auction house value for reagents there (herbs, cloth …), price sharing never asked for them, and the hints and the destroy button didn't see them. Junk in the reagent bag is not destroyed to make room, since its slot only takes reagents; loot that is a crafting reagent counts as fitting while the reagent bag has a free slot.
+- Fix for the WoW: Forever patch of 20 November 2026: the game no longer tells addons the realm name. KeepOrSell now stores per-character data (recipes, account mode, setup) and shared auction prices by ruleset instead of realm; Forever has one realm per ruleset anyway. Your data moves over by itself the next time each character logs in; until then an alt that hasn't logged in since may be missing from account mode. Shared prices and full scan times start fresh.
+- Fix: RP-PvP characters were pooled with PvP characters in account mode. RP-PvP is now its own ruleset ("RP-PvP · Horde").
+- New option "Coin on the quest reward worth the most gold" (Display section, on by default): when a quest lets you choose a reward, a gold coin marks the choice that sells to a vendor for the most (vendor price × count; ties all get a coin), and its tooltip names the amount. KeepOrSell doesn't judge whether a reward is an upgrade. Works at the quest giver and in the quest log.
+- Fix: the destroy button could pick an item KeepOrSell keeps (e.g. a quest item an open quest still needs) when it was on Scrap's own junk list. The destroy button now skips every item KeepOrSell keeps (quest, profession, for alts, keep marks, class items, tools, equipment sets), whatever Scrap says.
+- Fix: the Mallet of Zul'Farrak showed as "Quest – quest item" although no quest needs it: it is a key that summons Gahz'rilla. A short list of keys of the quest item class (Mallet of Zul'Farrak, Scepter of Celebras, Seal of Ascension, Drakefire Amulet, Scepter of the Shifting Sands, Aqual and Eternal Quintessence) is now kept with the tooltip line "Keep – key", never junk, and selling or destroying one warns you. While an open quest still needs one, it stays a quest item.
+
 ## 0.22.1
 
 - Fix: white trinkets, rings and necks counted as plain gear, so soulbound quest rewards like the Argent Dawn Commission were junked. Trinkets, rings and necks are now never plain gear, like shirts and tabards.

@@ -86,8 +86,8 @@ def load():
       ns.ToggleOptionsWindow = function() ns.toggled = (ns.toggled or 0) + 1 end
       ns.ShowOptionsWindow = function() ns.windowShown = (ns.windowShown or 0) + 1 end
     end""")(ns)
-    for f in ("Locales.lua", "Keep.lua", "Prices.lua", "Share.lua", "Filter.lua", "Dependencies.lua", "FilterWindow.lua",
-              "Gear.lua", "Professions.lua", "Account.lua", "Options.lua", "Warnings.lua", "Core.lua"):
+    for f in ("Locales.lua", "Ruleset.lua", "Keep.lua", "Prices.lua", "Share.lua", "Filter.lua", "Dependencies.lua", "FilterWindow.lua",
+              "Gear.lua", "Professions.lua", "Account.lua", "Options.lua", "Warnings.lua", "RewardCoin.lua", "Core.lua"):
         rt.eval("function(path, ns) assert(loadfile(path))('KeepOrSell', ns) end")(
             source(f), ns)
     return rt, ns
@@ -163,7 +163,7 @@ class OptionsTests(unittest.TestCase):
 
     def test_options_need_their_addon(self):
         ready = lambda key: self.ns.IsAnyDependencyReady(self.ns.OPTION_NEEDS[key])
-        for key in ("factor", "minProfit", "maxAge", "setSource", "destroy", "bagValue", "questie"):
+        for key in ("factor", "minProfit", "maxAge", "setSource", "destroy", "bagValue", "questie", "groupQuest", "groupAH"):
             self.assertFalse(ready(key), key)
         for key in ("scrap", "gear", "tooltip", "hints", "share", "helpButton"):
             self.assertIsNone(self.ns.OPTION_NEEDS[key], key)
@@ -178,6 +178,15 @@ class OptionsTests(unittest.TestCase):
         self.assertTrue(ready("minProfit"))
         self.assertFalse(ready("maxAge"))  # TSM has no price age
 
+    def test_price_options_work_with_forever_ledger_alone(self):
+        ready = lambda key: self.ns.IsAnyDependencyReady(self.ns.OPTION_NEEDS[key])
+        self.rt.execute("LOADED.ForeverLedger = true")
+        self.assertEqual(self.ns.GetDependencyStatus("ForeverLedger"), "outdated")
+        self.assertFalse(ready("factor"))
+        self.ns.HasForeverLedger = self.rt.eval("function() return true end")
+        for key in ("factor", "minProfit", "maxAge", "greyVendor"):
+            self.assertTrue(ready(key), key)
+
     def test_questie_needs_matching_database(self):
         self.rt.execute("LOADED.Questie = true")
         self.assertFalse(self.ns.IsAnyDependencyReady(self.ns.OPTION_NEEDS["questie"]))
@@ -187,6 +196,7 @@ class OptionsTests(unittest.TestCase):
     def test_new_options_on_by_default(self):
         self.assertTrue(self.rt.eval("KeepOrSellDB.keepClick"))
         self.assertTrue(self.rt.eval("KeepOrSellDB.lootCoins"))
+        self.assertTrue(self.rt.eval("KeepOrSellDB.rewardCoin"))
         self.assertTrue(self.rt.eval("KeepOrSellDB.upcomingReagents"))
         self.assertTrue(self.rt.eval("KeepOrSellDB.lossWarnings"))
         self.assertTrue(self.rt.eval("KeepOrSellDB.helpButton"))

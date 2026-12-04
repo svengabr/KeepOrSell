@@ -11,17 +11,19 @@
 #@end-non-debug@
 ## IconTexture: Interface\AddOns\KeepOrSell\Icon
 ## SavedVariables: KeepOrSellDB
-## OptionalDeps: Baganator, Auctionator, Scrap, QuestieDB, TradeSkillMaster
+## OptionalDeps: Baganator, Auctionator, Scrap, QuestieDB, TradeSkillMaster, ForeverLedger
 ## X-License: GPL-3.0-or-later
 ## X-Curse-Project-ID: 1725855
 
 Locales\Locales.lua
 Data\Starts.lua
 Data\NewItems.lua
+Rules\Ruleset.lua
 Rules\Keep.lua
 Rules\Objectives.lua
 Rules\Prices.lua
 Integrations\TSM.lua
+Integrations\ForeverLedger.lua
 Rules\Share.lua
 Rules\Gear.lua
 Rules\Professions.lua
@@ -35,6 +37,7 @@ UI\OptionSections.lua
 Integrations\Scrap.lua
 Integrations\Baganator.lua
 Integrations\Tooltip.lua
+Integrations\Creator.lua
 UI\Hints.lua
 UI\Help.lua
 UI\Style.lua
@@ -43,6 +46,7 @@ UI\OptionsWindow.lua
 Core\Bags.lua
 UI\Destroy.lua
 UI\LootCoins.lua
+UI\RewardCoin.lua
 UI\Warnings.lua
 UI\BagValue.lua
 UI\FilterWindow.lua

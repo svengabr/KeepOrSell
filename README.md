@@ -25,10 +25,13 @@ Hover an item and the tooltip says which group it's in and why. When KeepOrSell 
 
 Want to keep something it would sell? **Alt+Right-click** it in your bags.
 
+Only want some of the groups? Under `/kos` → Baganator groups you can turn each one off on its own. Its items then stay in Baganator's own categories, and KeepOrSell still decides as before.
+
 ## Extras
 
 - **Destroy button:** bags full and no vendor around? One click destroys the cheapest junk. It never touches rare or better items.
 - **Loot coins:** with full bags, a gold coin marks loot that's worth more than the junk it would replace.
+- **Reward coin:** when a quest lets you pick a reward, a gold coin marks the one that sells to a vendor for the most. It doesn't judge upgrades.
 - **Bag value:** a small line shows what your junk and your auction items are worth.
 - **Warnings:** sell or destroy something KeepOrSell would keep, and chat tells you why.
 - **Price sharing:** in a group, players with KeepOrSell pass each other the newer auction prices.
@@ -39,15 +42,16 @@ Want to keep something it would sell? **Alt+Right-click** it in your bags.
 | Addon | Needed? | What for |
 | --- | --- | --- |
 | [Baganator](https://www.curseforge.com/wow/addons/baganator) | yes | Shows the groups in your bags. |
-| [Auctionator](https://www.curseforge.com/wow/addons/auctionator) | yes | Prices. Scan the auction house once. |
+| [Auctionator](https://www.curseforge.com/wow/addons/auctionator) | yes, or Forever Ledger | Prices. Scan the auction house once. |
+| [Forever Ledger](https://www.curseforge.com/wow/addons/forever-ledger) | yes, or Auctionator | Prices too (0.29 or newer). With both, the more recent price counts. |
 | [Scrap](https://www.curseforge.com/wow/addons/scrap) | optional | Sells your junk automatically. |
 | [Questie](https://www.curseforge.com/wow/addons/questie) | optional | Keeps items for quests you haven't picked up yet, and junks quest items once their quests are done. |
-| [TradeSkillMaster](https://www.curseforge.com/wow/addons/tradeskill-master) | optional | Fills in prices Auctionator doesn't have. |
+| [TradeSkillMaster](https://www.curseforge.com/wow/addons/tradeskill-master) | optional | Fills in prices the others don't have. |
 
 ## Getting started
 
 1. Install it and log in. A setup window shows what's still missing and switches Baganator to category groups with one click. `/kos setup` opens it again.
-2. Scan the auction house once with Auctionator.
+2. Scan the auction house once with Auctionator or Forever Ledger.
 3. Open each of your profession windows once, so KeepOrSell knows your recipes.
 
 All options are under `/kos`.
