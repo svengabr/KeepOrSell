@@ -160,7 +160,9 @@ local function Decide(facts, db)
     and not (questFor and not questFor.done)
   -- a key opens or summons something in a dungeon: kept for that, not as a quest item
   local key = facts.key and not (questFor and not questFor.done)
-  local questItem = not reward and not key
+  -- a class item of the player's class (Soul Shards) is kept for the class, not as a quest item: only an objective
+  -- in the quest log or an upcoming quest (checked above) puts it into the quest group
+  local questItem = not reward and not key and not facts.classItem
     and (facts.classID == QUESTITEM or (db.questie and facts.questOnly) or facts.starter ~= nil)
   local doneQuestItem = questItem and db.questie and questFor and questFor.done
   if questItem and not doneQuestItem then

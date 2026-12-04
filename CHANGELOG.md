@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix: Soul Shards and other class items of your class no longer sit in the Quest group just because they are quest items or a quest you could still do uses them. Without an objective in your quest log they are now kept as class items with no group, so a Baganator category of your own can show, stack or hide them. Reported on GitHub (#3).
 - Simplified Chinese (zhCN) translation, contributed by yefq. Headings use the client's ARKai font there, since Morpheus has no Chinese glyphs; if the font can't be loaded they stay on Morpheus. The alt table knows the Chinese profession names.
 
 ## 0.26.0

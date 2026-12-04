@@ -373,9 +373,18 @@ class DecideTests(unittest.TestCase):
         # a reagent worth auctioning stays with the class that casts with it
         self.assertIsNone(self.kind(classID=5, classItem=True, prices=self.FRESH_AH))
         self.assertEqual(self.kind(classID=5, prices=self.FRESH_AH), "ah")
-        # an open quest still shows it in the quest group
-        open_quest = self.rt.eval("{name = 'X', level = 15}")
-        self.assertEqual(self.kind(classItem=True, questOnly=True, questItemFor=open_quest), "quest")
+        # an objective in the quest log still shows it in the quest group
+        self.assertEqual(self.kind(quest="open", classItem=True, questOnly=True), "quest")
+
+    def test_class_item_of_quest_class_leaves_quest_group(self):
+        # Soul Shards (issue #3): a quest item the player's class uses is no quest item while no objective in the
+        # quest log needs it, even when QuestieDB knows a quest it could still do with it
+        self.db.questie = True
+        not_done = self.rt.eval("{name = 'X', level = 15}")
+        for facts in ({"classID": 12}, {"classID": 15, "questOnly": True, "questItemFor": not_done}):
+            verdict = self.decide(classItem=True, prices=self.CHEAP, **facts)
+            self.assertEqual((verdict.kind, verdict.reason), (None, "classitem"), facts)
+            self.assertEqual(self.kind(prices=self.CHEAP, **facts), "quest", facts)
 
     def test_kept_by_player_beats_every_group_but_quest(self):
         for facts in ({"classID": 7, "prices": self.CHEAP}, {"classID": 7, "prices": self.FRESH_AH},
