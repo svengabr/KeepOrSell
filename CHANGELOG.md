@@ -1,11 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.27.0
 
+- Simplified Chinese (zhCN) translation, contributed by yefq. Headings use the client's ARKai font there, since Morpheus has no Chinese glyphs; if the font can't be loaded they stay on Morpheus. The alt table knows the Chinese profession names.
 - Fix: keys are never junk. Every item of the key class is now kept as a key (Dalaran Sewer Key), even when QuestieDB lists it as handed out by a quest you already did. The Arcane Censer, which a repeatable Kirin Tor quest uses again and again, is kept as well; its tooltip says "Keep – used by a repeatable quest". Reported on GitHub (#6).
 - Fix: Scrap no longer sells items KeepOrSell puts into the AuctionHouse or Disenchant group when only Scrap's own rules call them junk. Scrap sells every grey item by default, so with "Grey items always to the vendor" switched off, a grey item worth auctioning (Troll Sweat) was still sold. Items you put on Scrap's junk list yourself are still sold. Reported on GitHub (#7).
 - Fix: Soul Shards and other class items of your class no longer sit in the Quest group just because they are quest items or a quest you could still do uses them. Without an objective in your quest log they are now kept as class items with no group, so a Baganator category of your own can show, stack or hide them. Reported on GitHub (#3).
-- Simplified Chinese (zhCN) translation, contributed by yefq. Headings use the client's ARKai font there, since Morpheus has no Chinese glyphs; if the font can't be loaded they stay on Morpheus. The alt table knows the Chinese profession names.
 
 ## 0.26.0
 
