@@ -477,6 +477,35 @@ class DecideTests(unittest.TestCase):
         self.assertTrue(self.ns.IsKeyItem(17191))
         self.assertFalse(self.ns.IsKeyItem(9241))
 
+    def test_every_item_of_the_key_class_is_a_key(self):
+        # Dalaran Sewer Key (Forever): key class, on the keyring
+        self.assertTrue(self.ns.IsKeyItem(277507, 13))
+        self.assertFalse(self.ns.IsKeyItem(277507, 12))
+
+    def test_key_class_item_of_a_done_quest_is_never_junk(self):
+        # issue #6: QuestieDB listed the Dalaran Sewer Key as handed out by a quest the player had done
+        facts = self.rt.eval("{classID = 13, key = true, questOnly = true, bound = true, newItem = true,"
+                             " questItemFor = {name = 'Sewers', level = 60, done = true}}")
+        verdict = self.ns.Decide(facts, self.rt.eval("KeepOrSellDB"))
+        self.assertEqual((verdict.kind, verdict.reason), (None, "key"))
+
+    def test_arcane_censer_is_a_repeatable_quest_item(self):
+        self.assertTrue(self.ns.IsRepeatableQuestItem(275730))
+        self.assertFalse(self.ns.IsRepeatableQuestItem(275731))
+
+    def test_repeatable_quest_item_of_a_done_quest_is_never_junk(self):
+        # issue #6: Arcane Censer, misc class, bound, its quest done per QuestieDB
+        facts = self.rt.eval("{classID = 15, repeatable = true, questOnly = true, bound = true, newItem = true,"
+                             " questItemFor = {name = 'Censer', level = 60, done = true}}")
+        verdict = self.ns.Decide(facts, self.rt.eval("KeepOrSellDB"))
+        self.assertEqual((verdict.kind, verdict.reason), (None, "repeatable"))
+        self.assertTrue(self.ns.IsKeepVerdict(verdict))
+
+    def test_repeatable_quest_item_an_open_quest_needs_stays_a_quest_item(self):
+        facts = self.rt.eval("{classID = 15, repeatable = true, questOnly = true,"
+                             " questItemFor = {name = 'Censer', level = 60}}")
+        self.assertEqual(self.ns.Decide(facts, self.rt.eval("KeepOrSellDB")).kind, "quest")
+
     def test_objective_never_junk_for_done_quests(self):
         self.rt.execute("for _, id in ipairs({100, 200, 300, 700}) do COMPLETED[id] = true end")
         self.assertNotEqual(self.ns.Classify(4, "link4").reason, "questitem_done")

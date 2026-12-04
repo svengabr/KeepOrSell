@@ -113,8 +113,10 @@ end
 -- starter = {name, done} of the quest the item begins per the game's item table (Data/Starts.lua)
 -- usable = the item has a use effect; rewarded = a quest rewards it (QuestieDB). Together they tell a quest
 -- reward of the quest item class from a quest item: reason "usable" once no open quest needs it
--- key = a dungeon key of the quest item class (Mallet of Zul'Farrak, ns.IsKeyItem): reason "key" once no open
--- quest needs it, never junk
+-- key = a dungeon key of the quest item class (Mallet of Zul'Farrak) or any item of the key class (ns.IsKeyItem):
+-- reason "key" once no open quest needs it, never junk
+-- repeatable = a repeatable quest uses the item again and again (Arcane Censer, ns.IsRepeatableQuestItem): reason
+-- "repeatable" once no open quest needs it, never junk
 -- newItem = original Classic didn't have the item (Data/NewItems.lua): never junk for a low price alone
 -- learned = {name, level} of a quest QuestieDB lacks that some character's quest log asked for, not done here
 -- recipe = "learn" for a recipe of the player's profession they don't know yet, "known" when already
@@ -160,9 +162,10 @@ local function Decide(facts, db)
     and not (questFor and not questFor.done)
   -- a key opens or summons something in a dungeon: kept for that, not as a quest item
   local key = facts.key and not (questFor and not questFor.done)
+  local repeatable = facts.repeatable and not (questFor and not questFor.done)
   -- a class item of the player's class (Soul Shards) is kept for the class, not as a quest item: only an objective
   -- in the quest log or an upcoming quest (checked above) puts it into the quest group
-  local questItem = not reward and not key and not facts.classItem
+  local questItem = not reward and not key and not repeatable and not facts.classItem
     and (facts.classID == QUESTITEM or (db.questie and facts.questOnly) or facts.starter ~= nil)
   local doneQuestItem = questItem and db.questie and questFor and questFor.done
   if questItem and not doneQuestItem then
@@ -171,6 +174,7 @@ local function Decide(facts, db)
   if facts.kept then return {reason = "kept"} end
   if facts.equipSet then return {reason = "equipset"} end
   if key then return {reason = "key"} end
+  if repeatable then return {reason = "repeatable"} end
   if db.openable and facts.openable then return {kind = "open"} end
   if facts.tool then return {reason = "tool"} end
   if facts.classItem then return {reason = "classitem"} end
@@ -408,7 +412,8 @@ function ns.ItemFacts(itemID, itemLink, location)
     unusable = ns.IsUnusableGear(playerClass, classID, subclassID, equipLoc) or fromTooltip.forOtherClass
       or ns.IsUselessDrink(playerClass, classID, spellName, DrinkName()) or false,
     usable = spellName ~= nil,
-    key = ns.IsKeyItem(itemID),
+    key = ns.IsKeyItem(itemID, classID),
+    repeatable = ns.IsRepeatableQuestItem(itemID),
     rewarded = classID == QUESTITEM and ns.IsQuestReward(itemID),
     alts = ns.AltsNeedingItem(itemID),
     plain = ns.IsPlainGear(quality, classID, subclassID, equipLoc),
@@ -425,10 +430,11 @@ function ns.ItemFacts(itemID, itemLink, location)
   }
 end
 
-local KEPT_REASONS = {kept = true, classitem = true, tool = true, equipset = true, usable = true, key = true}
+local KEPT_REASONS = {kept = true, classitem = true, tool = true, equipset = true, usable = true, key = true,
+  repeatable = true}
 
 -- true if KeepOrSell keeps an item with this verdict: quest, profession, for alts, a keep mark, class item,
--- tool, equipment set, usable quest reward or key. A filter keep rule counts like a keep mark: it is the only
+-- tool, equipment set, usable quest reward, key or item of a repeatable quest. A filter keep rule counts like a keep mark: it is the only
 -- filter verdict without a group (a category junk rule waiting for a price has needsPrice). Used by the loss
 -- warnings, the Scrap hook (Scrap's automatic must not sell these) and the destroy button, which must not destroy
 -- these even when Scrap's own list calls them junk. Pure.

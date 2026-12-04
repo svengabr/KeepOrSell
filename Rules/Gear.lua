@@ -1,7 +1,7 @@
 -- Which gear a class can never wear. Pure logic, no frames.
 local _, ns = ...
 
-local WEAPON, ARMOR = 2, 4 -- Enum.ItemClass
+local WEAPON, ARMOR, KEY = 2, 4, 13 -- Enum.ItemClass
 
 -- Enum.ItemWeaponSubclass
 local AXE1H, AXE2H, BOW, GUN, MACE1H, MACE2H, POLEARM, SWORD1H, SWORD2H = 0, 1, 2, 3, 4, 5, 6, 7, 8
@@ -86,9 +86,22 @@ local KEY_ITEMS = Set(
   17333, 22754 -- Aqual Quintessence, Eternal Quintessence
 )
 
--- true = a key listed above, kept no matter what. Pure.
-function ns.IsKeyItem(itemID)
+-- true = a key: listed above or of the key class (Dalaran Sewer Key: it sits on the keyring, not in a bag slot),
+-- kept no matter what. Pure.
+function ns.IsKeyItem(itemID, classID)
+  if classID == KEY then return true end
   return itemID ~= nil and KEY_ITEMS[itemID] == true
+end
+
+-- Items a repeatable quest uses again and again, so no completed quest makes them junk: Arcane Censer (Forever,
+-- turned in with reputation items for the Kirin Tor)
+local REPEATABLE_ITEMS = Set(
+  275730 -- Arcane Censer
+)
+
+-- true = an item listed above, kept for its repeatable quest. Pure.
+function ns.IsRepeatableQuestItem(itemID)
+  return itemID ~= nil and REPEATABLE_ITEMS[itemID] == true
 end
 
 -- Spell reagents and class tools by class. Some come from class quests, so QuestieDB sees them as

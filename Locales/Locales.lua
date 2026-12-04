@@ -183,6 +183,7 @@ local L = {
   TIP_CLASS_ITEM = "your class needs it",
   TIP_USABLE = "quest reward with a use effect",
   TIP_KEY = "key",
+  TIP_REPEATABLE_ITEM = "used by a repeatable quest",
   TIP_KEPT = "marked by you",
   TIP_KEPT_UNDO = "marked by you (Alt+Right-click to undo)",
   TIP_EQUIP_SET = "in an equipment set",
@@ -485,6 +486,7 @@ if GetLocale and GetLocale() == "deDE" then
   L.TIP_CLASS_ITEM = "braucht deine Klasse"
   L.TIP_USABLE = "Questbelohnung mit Benutzen-Effekt"
   L.TIP_KEY = "Schlüssel"
+  L.TIP_REPEATABLE_ITEM = "für eine wiederholbare Quest"
   L.TIP_KEPT = "von dir markiert"
   L.TIP_KEPT_UNDO = "von dir markiert (Alt+Rechtsklick hebt es auf)"
   L.TIP_EQUIP_SET = "in einem Ausrüstungsset"
@@ -914,6 +916,7 @@ if GetLocale and GetLocale() == "zhCN" then
   L.OPT_GROUP_UNSTACKED_TIP = "不能堆叠、占好几个包格的同一种物品单独成组，每一格都显示出来。关掉：Baganator 可能把它们显示成一摞。"
   L.SETUP_AUCTIONATOR_USED = "正在使用：%s"
   L.TIP_KEY = "钥匙"
+  L.TIP_REPEATABLE_ITEM = "用于可重复任务"
   L.OPT_REWARD_COIN = "给最值钱的任务奖励标金币"
   L.OPT_REWARD_COIN_TIP = "任务让你选奖励时，卖给商店最值钱的那个会标一枚金币。KeepOrSell 不判断奖励对你是不是提升。"
   L.REWARD_TIP = "奖励里卖商店最值钱的：%s"

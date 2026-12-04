@@ -236,6 +236,8 @@ function ns.TooltipText(verdict, prices, db, slots, unstacked)
     text = L.TIP_KEEP .. " – " .. L.TIP_USABLE
   elseif reason == "key" then
     text = L.TIP_KEEP .. " – " .. L.TIP_KEY
+  elseif reason == "repeatable" then
+    text = L.TIP_KEEP .. " – " .. L.TIP_REPEATABLE_ITEM
   elseif reason == "new" then
     text = L.TIP_KEEP .. " – " .. L.TIP_NEW
   elseif verdict.needsPrice and verdict.priceReason == "noprice" then
