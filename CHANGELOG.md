@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: the auction house deposit now uses Forever's minimum of 1 copper per auction instead of 1 silver. Blizzard lowered it with the weekly maintenance of 17/18 November 2026. Cheap reagents and cloth worth only a few copper at the vendor are no longer sent to the vendor because of a deposit they no longer cost, and the tooltip's deposit note shows the real amount. The deposit itself (5% of the vendor price per 2 hours) is unchanged. Reported on CurseForge.
+
 ## 0.27.0
 
 - Simplified Chinese (zhCN) translation, contributed by yefq. Headings use the client's ARKai font there, since Morpheus has no Chinese glyphs; if the font can't be loaded they stay on Morpheus. The alt table knows the Chinese profession names.

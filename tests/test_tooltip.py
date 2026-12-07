@@ -104,9 +104,9 @@ class TooltipTests(unittest.TestCase):
         self.assertIn("(less than 100c profit)", self.show(4))
 
     def test_junk_names_deposit(self):
-        # 40c passes the factor, but an unsold auction loses the 1s minimum deposit
-        self.rt.execute("AH.link4 = 40")
-        self.assertIn("Junk (an unsold auction costs 100c deposit)", self.show(4))
+        # 14c passes factor 1.1 on 13c, but an unsold auction loses the 1c minimum deposit
+        self.rt.execute("AH.link4 = 14; KeepOrSellDB.factor = 1.1")
+        self.assertIn("Junk (an unsold auction costs 1c deposit)", self.show(4))
 
     def test_junk_names_ignored_grey_price(self):
         self.rt.execute("ITEMS[4][6] = 0; AH.link4 = 1000; KeepOrSellDB.greyVendor = true")

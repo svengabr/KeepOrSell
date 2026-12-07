@@ -3,10 +3,11 @@ local addonName, ns = ...
 
 local AH_CUT = 0.05 -- auction house fee on a sale
 local MAX_AUCTIONATOR_AGE = 21 -- Auctionator reports no age beyond this
--- deposit, measured on Forever: 5% of the vendor price per 2 hours, rounded down per 2 hours, at least
--- 1 silver per auction (Moss Agate 4s: 1s at 2 and 8 h, 2s 40c at 24 h; Wild Leather Leggings 15s 32c: 3s 4c at 8 h)
+-- deposit, measured on Forever: 5% of the vendor price per 2 hours, rounded down per 2 hours (Moss Agate 4s:
+-- 2s 40c at 24 h; Wild Leather Leggings 15s 32c: 3s 4c at 8 h), at least 1 copper per auction since the weekly
+-- maintenance of 17/18 November 2026 (it was 1 silver at launch)
 local DEPOSIT_RATE = 0.05
-local MIN_DEPOSIT = 100
+local MIN_DEPOSIT = 1
 -- the duration KeepOrSell assumes when it weighs the deposit
 ns.DEPOSIT_HOURS = 8
 -- lowest auction house threshold: below it the AH cut can leave less than the vendor pays
@@ -20,8 +21,8 @@ function ns.AuctionDeposit(vendorPrice, count, hours)
   return math.max(perTwoHours * math.floor((hours or ns.DEPOSIT_HOURS) / 2), MIN_DEPOSIT)
 end
 
--- Deposit per item when every copy in the bags goes into one auction (count nil = 1): the 1s minimum is per
--- auction, so 21 Linen Cloth cost 1s like a single one (measured on Forever). Pure.
+-- Deposit per item when every copy in the bags goes into one auction (count nil = 1): the minimum is per
+-- auction, so 21 Linen Cloth cost 1c like a single one. Pure.
 function ns.ItemDeposit(vendorPrice, count)
   count = math.max(count or 1, 1)
   local deposit = ns.AuctionDeposit(vendorPrice, count, ns.DEPOSIT_HOURS)

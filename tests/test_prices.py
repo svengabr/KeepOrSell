@@ -45,9 +45,9 @@ class DepositTests(unittest.TestCase):
         self.rt, self.ns = load(("Prices.lua",), base=False)
 
     def test_measured_on_forever(self):
-        # Moss Agate, 4s vendor: 1s at 2 and 8 hours (minimum), 2s 40c at 24 hours
-        self.assertEqual(self.ns.AuctionDeposit(400, 1, 2), 100)
-        self.assertEqual(self.ns.AuctionDeposit(400, 1, 8), 100)
+        # Moss Agate, 4s vendor: 20c per 2 hours, 2s 40c at 24 hours
+        self.assertEqual(self.ns.AuctionDeposit(400, 1, 2), 20)
+        self.assertEqual(self.ns.AuctionDeposit(400, 1, 8), 80)
         self.assertEqual(self.ns.AuctionDeposit(400, 1, 24), 240)
         # Wild Leather Leggings, 15s 32c vendor: 76c per 2 hours, rounded down before multiplying
         self.assertEqual(self.ns.AuctionDeposit(1532, 1, 8), 304)
@@ -59,12 +59,18 @@ class DepositTests(unittest.TestCase):
         self.assertIsNone(self.ns.AuctionDeposit(None, 1, 8))
         self.assertIsNone(self.ns.AuctionDeposit(0, 1, 8))
 
+    def test_minimum_is_one_copper_per_auction(self):
+        # Forever lowered the minimum from 1 silver to 1 copper (weekly maintenance, 17/18 November 2026)
+        self.assertEqual(self.ns.AuctionDeposit(13, 1, 8), 1)  # Linen Cloth: 0c per 2 hours
+        self.assertEqual(self.ns.AuctionDeposit(13, 21, 2), 13)
+        self.assertEqual(self.ns.AuctionDeposit(1, 1, 24), 1)
+
     def test_one_item_for_eight_hours(self):
-        self.assertEqual(self.ns.ItemDeposit(13), 100)  # Linen Cloth
+        self.assertEqual(self.ns.ItemDeposit(13), 1)  # Linen Cloth
         self.assertEqual(self.ns.ItemDeposit(1532), 304)
         self.assertIsNone(self.ns.ItemDeposit(None))
-        self.assertAlmostEqual(self.ns.ItemDeposit(13, 21), 100 / 21)
-        self.assertEqual(self.ns.ItemDeposit(13, 0), 100)
+        self.assertAlmostEqual(self.ns.ItemDeposit(13, 21), 52 / 21)
+        self.assertEqual(self.ns.ItemDeposit(13, 0), 1)
 
 
 class PricesTests(unittest.TestCase):
@@ -88,15 +94,20 @@ class PricesTests(unittest.TestCase):
         self.assertEqual(self.classify(ah=110, vendor=100), ("vendor", "deposit"))
 
     def test_deposit_of_one_item(self):
-        # Linen Cloth: 13c vendor, 27c on the AH, 1s deposit for one: an unsold auction costs more than it brings
-        self.assertEqual(self.classify(ah=27, vendor=13), ("vendor", "deposit"))
-        self.assertEqual(self.classify(ah=200, vendor=13), ("ah", None))
+        # Moss Agate at factor 1.1: 4s vendor, 80c deposit for 8 hours: 4s 50c on the AH brings less than the vendor
+        # once an unsold auction loses its deposit, 5s 20c brings more
+        self.db.factor = 1.1
+        self.assertEqual(self.classify(ah=450, vendor=400), ("vendor", "deposit"))
+        self.assertEqual(self.classify(ah=520, vendor=400), ("ah", None))
+
+    def test_cheap_linen_cloth_no_longer_pays_one_silver(self):
+        # Linen Cloth: 13c vendor, 27c on the AH; the 1c minimum (1s before November 2026) leaves it worth auctioning
+        self.assertEqual(self.classify(ah=27, vendor=13), ("ah", None))
 
     def test_deposit_shared_by_all_copies(self):
-        # 21 Linen Cloth in one auction cost 1s too (measured): under 5c per item, so 27c is worth it again
-        self.assertEqual(self.classify(ah=27, vendor=13, count=21), ("ah", None))
-        # 3 copies: 33c each, still more than the AH brings over the vendor
-        self.assertEqual(self.classify(ah=27, vendor=13, count=3), ("vendor", "deposit"))
+        # 1c vendor, 2c on the AH: one copy loses the whole 1c minimum, 21 copies in one auction share 4c
+        self.assertEqual(self.classify(ah=2, vendor=1), ("vendor", "deposit"))
+        self.assertEqual(self.classify(ah=2, vendor=1, count=21), ("ah", None))
 
     def test_stale_price_kept(self):
         self.assertEqual(self.classify(ah=300, vendor=100, age=8, hasAge=True), (None, "stale"))
