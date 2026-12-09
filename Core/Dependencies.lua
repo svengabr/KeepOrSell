@@ -18,6 +18,7 @@ ns.OPTION_NEEDS = {
   minProfit = {"Auctionator", "ForeverLedger", "TradeSkillMaster"},
   maxAge = {"Auctionator", "ForeverLedger"}, -- TSM has no price age
   greyVendor = {"Auctionator", "ForeverLedger", "TradeSkillMaster"},
+  tsmOnly = "TradeSkillMaster",
   setSource = "Baganator", destroy = "Baganator", bagValue = "Baganator", questie = "Questie",
   groupQuest = "Baganator", groupOpen = "Baganator", groupProfession = "Baganator", groupAH = "Baganator",
   groupDisenchant = "Baganator", groupAlt = "Baganator", groupUnstacked = "Baganator",

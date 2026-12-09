@@ -46,7 +46,7 @@ Only want some of the groups? Under `/kos` → Baganator groups you can turn eac
 | [Forever Ledger](https://www.curseforge.com/wow/addons/forever-ledger) | yes, or Auctionator | Prices too (0.29 or newer). With both, the more recent price counts. |
 | [Scrap](https://www.curseforge.com/wow/addons/scrap) | optional | Sells your junk automatically. |
 | [Questie](https://www.curseforge.com/wow/addons/questie) | optional | Keeps items for quests you haven't picked up yet, and junks quest items once their quests are done. |
-| [TradeSkillMaster](https://www.curseforge.com/wow/addons/tradeskill-master) | optional | Fills in prices the others don't have. |
+| [TradeSkillMaster](https://www.curseforge.com/wow/addons/tradeskill-master) | optional | Fills in prices the others don't have, or is the only price source with the option "Use only TradeSkillMaster prices". |
 
 ## Getting started
 

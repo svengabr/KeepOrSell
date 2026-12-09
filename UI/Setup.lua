@@ -10,11 +10,12 @@ local L = ns.L
 local PROFILE = '{"addon":"Baganator","version":3,"kind":"profile","bag_view_type":"category","bank_view_type":"category","seen_welcome":1}'
 local PROFILE_NAME = "KeepOrSell"
 
--- state: {baganator, baganatorSetup, auctionator, ledger (Forever Ledger), tsm, ahVisited, scrap, questie}, all booleans.
+-- state: {baganator, baganatorSetup, auctionator, ledger (Forever Ledger), tsm, tsmOnly (option tsmOnly with TSM loaded),
+-- ahVisited, scrap, questie}, all booleans.
 -- Returns the steps in display order: {key, done, required}. Pure.
 function ns.SetupSteps(state)
   local scanned
-  if state.auctionator or state.ledger then
+  if (state.auctionator or state.ledger) and not state.tsmOnly then
     scanned = state.ahVisited == true
   else
     -- like the hints: TSM alone already brings prices, there is no scan to ask for
@@ -34,6 +35,7 @@ end
 -- Forever Ledger the more recent price counts (ns.PickLedger), there is nothing to choose. Pure.
 function ns.PriceAddonText(state)
   local names = {}
+  if state.tsmOnly then return L.SETUP_AUCTIONATOR_USED:format("TradeSkillMaster") end
   if state.auctionator then table.insert(names, "Auctionator") end
   if state.ledger then table.insert(names, "Forever Ledger") end
   if #names == 0 and state.tsm then table.insert(names, "TradeSkillMaster") end
@@ -73,6 +75,7 @@ function ns.GetSetupState()
     auctionator = ns.IsDependencyReady("Auctionator"),
     ledger = ns.IsDependencyReady("ForeverLedger"),
     tsm = ns.IsDependencyReady("TradeSkillMaster"),
+    tsmOnly = ns.TSMOnly ~= nil and ns.TSMOnly(),
     ahVisited = KeepOrSellDB.ahVisited == true,
     scrap = ns.IsDependencyReady("Scrap"),
     questie = ns.IsDependencyReady("Questie"),

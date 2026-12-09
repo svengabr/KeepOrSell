@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New option "Use only TradeSkillMaster prices" in the auction house section: auction prices then come from TradeSkillMaster alone, and Auctionator, Forever Ledger and prices shared in the group are ignored. Useful if you keep Auctionator installed only for its tabs: Auctionator quietly records prices whenever you search the auction house, and those used to win over TSM's. Disenchanting materials are priced by TSM too, and the hints and the setup window no longer ask for an auction house scan. Without TSM loaded the option does nothing. Requested on CurseForge.
+
 ## 0.27.1
 
 - Fix: the auction house deposit now uses Forever's minimum of 1 copper per auction instead of 1 silver. Blizzard lowered it with the weekly maintenance of 17/18 November 2026. Cheap reagents and cloth worth only a few copper at the vendor are no longer sent to the vendor because of a deposit they no longer cost, and the tooltip's deposit note shows the real amount. The deposit itself (5% of the vendor price per 2 hours) is unchanged. Reported on CurseForge.

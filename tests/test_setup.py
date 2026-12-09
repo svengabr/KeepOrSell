@@ -50,6 +50,13 @@ class StepsTests(unittest.TestCase):
         self.assertTrue(steps["auctionator"].done)
         self.assertTrue(steps["scan"].done)
 
+    def test_tsm_only_needs_no_scan(self):
+        steps, _ = steps_by_key(self.ns, self.rt, auctionator=True, tsm=True, tsmOnly=True, ahVisited=False)
+        self.assertTrue(steps["auctionator"].done)
+        self.assertTrue(steps["scan"].done)
+        names = self.ns.PriceAddonText(self.rt.table_from({"auctionator": True, "tsm": True, "tsmOnly": True}))
+        self.assertEqual(names, "In use: TradeSkillMaster")
+
     def test_forever_ledger_stands_in_for_auctionator(self):
         steps, _ = steps_by_key(self.ns, self.rt, ledger=True, ahVisited=False)
         self.assertTrue(steps["auctionator"].done)

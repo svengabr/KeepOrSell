@@ -40,6 +40,10 @@ class CollectTests(unittest.TestCase):
         # TSM prices already sort items into the auction house group
         self.assertEqual(self.collect(auctionator=False, tsm=True, ahVisited=False, stale=0), [])
 
+    def test_tsm_only_needs_no_scan_hint(self):
+        # with option tsmOnly Auctionator is there just for its tabs
+        self.assertEqual(self.collect(auctionator=True, tsm=True, tsmOnly=True, ahVisited=False, stale=0), [])
+
     def test_forever_ledger_hints_like_auctionator(self):
         self.assertEqual(self.collect(ledger=True, ahVisited=True, stale=0), [])
         self.assertIn("Visit the auction house", self.collect(ledger=True, ahVisited=False, stale=0)[0])

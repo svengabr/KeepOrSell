@@ -2,7 +2,7 @@
 local addonName, ns = ...
 
 local DEFAULTS = {
-  setSource = true, factor = 2, scrap = true, minProfit = 0, maxAge = 7,
+  setSource = true, factor = 2, scrap = true, minProfit = 0, maxAge = 7, tsmOnly = false,
   profession = true, gear = true, plainGear = true, recipeJunk = true, questie = true, tooltip = true, hints = true, destroy = true, destroyConfirm = true, bagValue = true, share = true,
   disenchant = true, openable = true, keepClick = true, lootCoins = true, rewardCoin = true, upcomingReagents = true,
   lossWarnings = true, accountMode = true, helpButton = true, greyVendor = true,

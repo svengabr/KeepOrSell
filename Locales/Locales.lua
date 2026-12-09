@@ -21,6 +21,8 @@ local L = {
   OPT_SHARE = "Share prices in the group",
   OPT_GREY_VENDOR = "Grey items always to the vendor",
   OPT_GREY_VENDOR_TIP = "Grey items the vendor buys are sold there, whatever the auction house says. Greys are often listed at absurd prices that never sell.",
+  OPT_TSM_ONLY = "Use only TradeSkillMaster prices",
+  OPT_TSM_ONLY_TIP = "Takes auction prices from TradeSkillMaster alone and ignores Auctionator, Forever Ledger and prices shared in the group. For players who keep Auctionator only for its tabs. TSM prices have no age, so the maximum price age doesn't apply.",
   OPT_SHARE_TIP = "Asks your party or raid for auction prices you are missing and answers with your prices from Auctionator or Forever Ledger. Only group members with KeepOrSell take part. Shared prices keep their age and show who shared them.",
   OPT_SCRAP = "Cheap trade goods as junk",
   OPT_SCRAP_TIP = "Marks trade goods without quest use and below the threshold as junk for Scrap.",
@@ -326,6 +328,8 @@ if GetLocale and GetLocale() == "deDE" then
   L.OPT_SHARE = "Preise in der Gruppe teilen"
   L.OPT_GREY_VENDOR = "Graue Items immer zum Händler"
   L.OPT_GREY_VENDOR_TIP = "Graue Items, für die der Händler etwas zahlt, gehen an den Händler, egal was das Auktionshaus sagt. Graues wird oft zu absurden Preisen eingestellt, die nie verkaufen."
+  L.OPT_TSM_ONLY = "Nur Preise von TradeSkillMaster"
+  L.OPT_TSM_ONLY_TIP = "Nimmt Auktionspreise nur von TradeSkillMaster und übergeht Auctionator, Forever Ledger und in der Gruppe geteilte Preise. Für alle, die Auctionator nur wegen seiner Tabs haben. TSM-Preise haben kein Alter, das Höchstalter der Preise gilt hier nicht."
   L.OPT_SHARE_TIP = "Fragt deine Gruppe oder deinen Schlachtzug nach Auktionspreisen, die dir fehlen, und antwortet mit deinen Preisen aus Auctionator oder Forever Ledger. Mit dabei sind nur Gruppenmitglieder mit KeepOrSell. Geteilte Preise behalten ihr Alter und zeigen, wer sie geteilt hat."
   L.OPT_SCRAP = "Handwerkswaren als Schrott"
   L.OPT_SCRAP_TIP = "Markiert Handwerkswaren ohne Questbezug unterhalb der Schwelle als Schrott für Scrap."
@@ -642,6 +646,8 @@ if GetLocale and GetLocale() == "zhCN" then
   L.OPT_SHARE = "在队伍里共享价格"
   L.OPT_GREY_VENDOR = "灰色物品一律卖给商店"
   L.OPT_GREY_VENDOR_TIP = "商店肯收的灰色物品直接卖掉，不管拍卖行是什么价。灰色物品常被挂上天价，永远卖不出去。"
+  L.OPT_TSM_ONLY = "只用 TradeSkillMaster 的价格"
+  L.OPT_TSM_ONLY_TIP = "拍卖价只取自 TradeSkillMaster，不用 Auctionator、Forever Ledger 和队伍里共享的价格。适合只为了 Auctionator 标签页而装它的玩家。TSM 的价格没有时限，所以价格最长时限对它无效。"
   L.OPT_SHARE_TIP = "向队伍或团队询问你没有的拍卖价，并用你 Auctionator 或 Forever Ledger 的价格回答。只有装了 KeepOrSell 的队友会参与。共享来的价格保留原来的时限，并显示是谁共享的。"
   L.OPT_SCRAP = "把便宜的商品当垃圾"
   L.OPT_SCRAP_TIP = "没有任务用途、又低于门槛的商品材料，标成垃圾交给 Scrap 处理。"

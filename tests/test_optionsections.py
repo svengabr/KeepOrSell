@@ -6,12 +6,12 @@ from addon import load
 FILES = ("Locales.lua", "Prices.lua", "OptionSections.lua")
 
 # every option the Blizzard settings page showed before the own window, plus the "? KoS" switch
-OPTIONS = ["factor", "minProfit", "maxAge", "share", "greyVendor", "scrap", "gear", "plainGear", "recipeJunk", "profession",
+OPTIONS = ["factor", "minProfit", "maxAge", "share", "tsmOnly", "greyVendor", "scrap", "gear", "plainGear", "recipeJunk", "profession",
            "upcomingReagents", "questie", "disenchant", "openable", "keepClick", "accountMode", "tooltip", "hints",
            "helpButton", "destroy", "destroyConfirm", "lootCoins", "rewardCoin", "lossWarnings", "bagValue", "setSource",
            "groupQuest", "groupOpen", "groupProfession", "groupAH", "groupDisenchant", "groupAlt", "groupUnstacked"]
 GROUPS = {"groupQuest", "groupOpen", "groupProfession", "groupAH", "groupDisenchant", "groupAlt", "groupUnstacked"}
-REFRESH = {"factor", "minProfit", "maxAge", "share", "greyVendor", "scrap", "gear", "plainGear", "recipeJunk", "profession", "upcomingReagents", "questie",
+REFRESH = {"factor", "minProfit", "maxAge", "share", "tsmOnly", "greyVendor", "scrap", "gear", "plainGear", "recipeJunk", "profession", "upcomingReagents", "questie",
            "disenchant", "openable", "accountMode", "hints", "helpButton", "destroy", "bagValue"} | GROUPS
 ACTIONS = {"ForgetKept", "ShowFilterWindow", "UndoFilterCommand", "ClearFilterCommand", "ShowSetup"}
 

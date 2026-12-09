@@ -68,10 +68,16 @@ local function Api()
   return Auctionator and Auctionator.API and Auctionator.API.v1
 end
 
+-- option tsmOnly with TSM loaded: Auctionator, Forever Ledger and shared prices are not asked
+local function TSMOnly()
+  return ns.TSMOnly ~= nil and ns.TSMOnly()
+end
+
 -- true when a missing price means nobody sells the item: once the player has opened the auction house with
 -- Auctionator loaded (Auctionator has no public API telling whether it has scanned), or after a full scan of this
 -- auction house with Forever Ledger (its own scan time doesn't tell which house it was)
 function ns.HasPriceData()
+  if TSMOnly() then return false end -- like TSM alone: a missing TSM price may just mean no data
   if Api() ~= nil and KeepOrSellDB.ahVisited == true then return true end
   return ns.HasLedgerScan ~= nil and ns.HasLedgerScan() and ns.LastFullScan() ~= nil
 end
@@ -190,8 +196,9 @@ function ns.GetOwnPricesByID(itemID, noLedger)
 end
 
 -- {ah, age, hasAge, seen, from, source} of an item known only by its ID (disenchanting materials): our own and
--- shared group prices, no TSM and no vendor price
+-- shared group prices, no TSM (only TSM with the option tsmOnly) and no vendor price
 function ns.GetPricesByID(itemID)
+  if TSMOnly() then return ns.MergeFallback({}, ns.GetTSMPriceByID(itemID), "tsm") end
   return WithShared(ns.GetOwnPricesByID(itemID), itemID)
 end
 
@@ -202,7 +209,8 @@ function ns.GetPrices(itemLink)
   local api = Api()
   local prices = {}
   if not itemLink then return prices end
-  if api and api.GetAuctionPriceByItemLink then
+  local tsmOnly = TSMOnly()
+  if api and api.GetAuctionPriceByItemLink and not tsmOnly then
     prices.ah = api.GetAuctionPriceByItemLink(addonName, itemLink)
   end
   if prices.ah and api.GetAuctionAgeByItemLink then
@@ -211,6 +219,7 @@ function ns.GetPrices(itemLink)
   end
   prices.vendor = VendorPrice(itemLink)
   prices.count = C_Item and C_Item.GetItemCount and C_Item.GetItemCount(itemLink)
+  if tsmOnly then return ns.MergeFallback(prices, ns.GetTSMPrice(itemLink), "tsm") end
   local id = C_Item and C_Item.GetItemInfoInstant and C_Item.GetItemInfoInstant(itemLink)
   prices = WithShared(WithLedger(prices, id), id)
   -- TSM only fills gaps, so it is never asked for items Auctionator, Forever Ledger or the group knows

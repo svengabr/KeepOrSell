@@ -356,6 +356,60 @@ class TSMLookupTests(unittest.TestCase):
         self.assertIsNone(ns.GetPrices("link4").ah)
 
 
+class TSMOnlyTests(unittest.TestCase):
+    """Option tsmOnly: TSM is the only auction price source, Auctionator stays installed for its tabs."""
+    FILES = ("Prices.lua", "TSM.lua", "ForeverLedger.lua")
+
+    def load(self, extra=""):
+        return load(self.FILES, stubs=TSM_STUB + LEDGER_STUB + "KeepOrSellDB.tsmOnly = true; " + extra)
+
+    def test_tsm_beats_auctionator(self):
+        rt, ns = self.load('AH["link4"] = 200; TSM["i:4"] = 300')
+        p = ns.GetPrices("link4")
+        self.assertEqual((p.ah, p.vendor, p.hasAge, p.source), (300, 13, False, "tsm"))
+
+    def test_no_tsm_price_ignores_auctionator(self):
+        rt, ns = self.load('AH["link4"] = 200')
+        self.assertIsNone(ns.GetPrices("link4").ah)
+
+    def test_ignores_forever_ledger(self):
+        rt, ns = self.load('Auctionator = nil; LEDGER[4] = {250, 200, 8, %d}' % NOW)
+        self.assertIsNone(ns.GetPrices("link4").ah)
+
+    def test_ignores_shared_prices(self):
+        rt, ns = self.load("""
+          KeepOrSellDB.share = true
+          function GetNormalizedRealmName() return "Realm" end
+          function UnitFactionGroup() return "Horde" end
+          KeepOrSellDB.sharedPrices = {["Realm-Horde"] = {[3] = {price = 700, seen = %d, from = "Sven"}}}
+          TSM["i:3"] = 900
+        """ % (NOW - DAY))
+        p = ns.GetPrices("link3")
+        self.assertEqual((p.ah, p["from"], p.source), (900, None, "tsm"))
+
+    def test_by_item_id_for_disenchanting_materials(self):
+        rt, ns = self.load('TSM["i:10940"] = 55; LEDGER[10940] = {60, 50, 8, %d}' % NOW)
+        p = ns.GetPricesByID(10940)
+        self.assertEqual((p.ah, p.hasAge, p.source), (55, False, "tsm"))
+        self.assertIsNone(ns.GetPricesByID(10938).ah)
+
+    def test_without_tsm_the_option_does_nothing(self):
+        rt, ns = self.load('TSM_API = nil; AH["link4"] = 200')
+        self.assertFalse(ns.TSMOnly())
+        self.assertEqual(ns.GetPrices("link4").ah, 200)
+
+    def test_option_off_by_default(self):
+        rt, ns = load(self.FILES, stubs=TSM_STUB)
+        self.assertFalse(ns.TSMOnly())
+
+    def test_auction_house_visit_is_no_price_data(self):
+        # Auctionator's visit says nothing about TSM's data, like TSM alone
+        rt, ns = self.load("KeepOrSellDB.ahVisited = true")
+        self.assertFalse(ns.HasPriceData())
+        rt.execute("KeepOrSellDB.tsmOnly = false")
+        self.assertTrue(ns.HasPriceData())
+
+
 LEDGER_STUB = """
 LEDGER = {}        -- itemID -> {typical, cheapest, listed, scan time}
 function GetServerTime() return %d end

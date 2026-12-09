@@ -178,6 +178,12 @@ class OptionsTests(unittest.TestCase):
         self.assertTrue(ready("minProfit"))
         self.assertFalse(ready("maxAge"))  # TSM has no price age
 
+    def test_tsm_only_needs_tsm(self):
+        ready = lambda key: self.ns.IsAnyDependencyReady(self.ns.OPTION_NEEDS[key])
+        self.assertFalse(ready("tsmOnly"))
+        self.rt.execute("LOADED.TradeSkillMaster = true")
+        self.assertTrue(ready("tsmOnly"))
+
     def test_price_options_work_with_forever_ledger_alone(self):
         ready = lambda key: self.ns.IsAnyDependencyReady(self.ns.OPTION_NEEDS[key])
         self.rt.execute("LOADED.ForeverLedger = true")
