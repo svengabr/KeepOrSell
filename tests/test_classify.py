@@ -394,6 +394,21 @@ class DecideTests(unittest.TestCase):
             self.assertIsNone(verdict.kind, facts)
             self.assertEqual(verdict.reason, "kept")
         self.assertEqual(self.kind(kept=True, quest="open"), "quest")
+        self.assertEqual(self.kind(kept=True, quest="done"), "quest")
+
+    # Asked for on CurseForge 2026-12-14 (DigiKyu): healing potions sat in the quest group for "Liquid Stone",
+    # away from the mana potions
+    def test_kept_by_player_beats_quests_not_in_the_log(self):
+        self.db.questie = True
+        quest = self.rt.eval('{name = "Liquid Stone", level = 37}')
+        for facts in ({"questie": quest}, {"learned": quest}, {"questItemFor": quest, "questOnly": True},
+                      {"classID": 12, "questItemFor": quest}, {"starter": quest}):
+            facts = {"classID": 0, "prices": self.FRESH_AH, **facts}
+            self.assertEqual(self.kind(**facts), "quest", facts)
+            verdict = self.decide(kept=True, **facts)
+            self.assertEqual((verdict.kind, verdict.reason), (None, "kept"), facts)
+            self.assertTrue(self.ns.IsKeepVerdict(verdict))
+            self.assertEqual(self.kind(kept=True, quest="open", **facts), "quest", "accepted: back in the group")
 
     def test_kept_no_disenchant(self):
         self.db.disenchant = True

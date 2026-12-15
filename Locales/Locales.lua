@@ -208,7 +208,7 @@ local L = {
   KEEP_LIST_EMPTY = "No kept items. Alt+Right-click an item in your bags to keep it.",
   KEEP_USAGE = "Usage: /kos %s <shift-click an item>",
   OPT_KEEP_CLICK = "Alt+Right-click keeps an item",
-  OPT_KEEP_CLICK_TIP = "Alt+Right-click an item in your bags to keep it no matter what: never junk, auction house or disenchant, also without Scrap. Click again to undo. Also /kos keep <item>, /kos unkeep <item> and /kos kept. Items on Scrap's own junk list stay junk.",
+  OPT_KEEP_CLICK_TIP = "Alt+Right-click an item in your bags to keep it no matter what: never junk, auction house or disenchant, also without Scrap. It stays in its normal Baganator category, even when an upcoming quest needs it, until the quest is in your log. Click again to undo. Also /kos keep <item>, /kos unkeep <item> and /kos kept. Items on Scrap's own junk list stay junk.",
   OPT_LOSS_WARNINGS = "Warn before losing kept items",
   OPT_LOSS_WARNINGS_TIP = "When you destroy or sell an item KeepOrSell would keep (quest items, reagents, items you marked, class items, tools, equipment sets), a warning in chat and on screen says why. Items on Scrap's own junk list don't warn.",
   WARN_DELETE = "You're destroying %s!",
@@ -513,7 +513,7 @@ if GetLocale and GetLocale() == "deDE" then
   L.KEEP_LIST_EMPTY = "Keine behaltenen Items. Alt+Rechtsklick auf ein Item in deinen Taschen behält es."
   L.KEEP_USAGE = "Aufruf: /kos %s <Item per Shift-Klick>"
   L.OPT_KEEP_CLICK = "Alt+Rechtsklick behält ein Item"
-  L.OPT_KEEP_CLICK_TIP = "Alt+Rechtsklick auf ein Item in deinen Taschen behält es auf jeden Fall: nie Schrott, Auktionshaus oder Entzaubern, auch ohne Scrap. Nochmal klicken hebt es auf. Geht auch mit /kos keep <Item>, /kos unkeep <Item> und /kos kept. Items auf Scraps eigener Schrottliste bleiben Schrott."
+  L.OPT_KEEP_CLICK_TIP = "Alt+Rechtsklick auf ein Item in deinen Taschen behält es auf jeden Fall: nie Schrott, Auktionshaus oder Entzaubern, auch ohne Scrap. Es bleibt in seiner normalen Baganator-Kategorie, auch wenn eine kommende Quest es braucht, bis die Quest im Questlog steht. Nochmal klicken hebt es auf. Geht auch mit /kos keep <Item>, /kos unkeep <Item> und /kos kept. Items auf Scraps eigener Schrottliste bleiben Schrott."
   L.OPT_LOSS_WARNINGS = "Warnen, bevor behaltene Items verloren gehen"
   L.OPT_LOSS_WARNINGS_TIP = "Zerstörst oder verkaufst du ein Item, das KeepOrSell behalten würde (Questgegenstände, Reagenzien, markierte Items, Klassengegenstände, Werkzeuge, Ausrüstungssets), sagt eine Warnung im Chat und auf dem Bildschirm, warum. Items auf Scraps eigener Schrottliste warnen nicht."
   L.WARN_DELETE = "Du zerstörst %s!"
@@ -810,7 +810,7 @@ if GetLocale and GetLocale() == "zhCN" then
   L.KEEP_USAGE = "用法：/kos %s <shift 点一件物品>"
   L.OPT_KEEP_CLICK = "Alt+右键保留物品"
   L.OPT_KEEP_CLICK_TIP =
-  "在背包里 Alt+右键点一件物品，它就无论如何都保留：不当垃圾、不拍卖、不分解，没装 Scrap 也一样。再点一次取消。也可以用 /kos keep <物品>、/kos unkeep <物品> 和 /kos kept。Scrap 自己垃圾名单上的物品仍然是垃圾。"
+  "在背包里 Alt+右键点一件物品，它就无论如何都保留：不当垃圾、不拍卖、不分解，没装 Scrap 也一样。就算还没接的任务需要它，它也留在 Baganator 原来的分类里，直到任务进入任务日志。再点一次取消。也可以用 /kos keep <物品>、/kos unkeep <物品> 和 /kos kept。Scrap 自己垃圾名单上的物品仍然是垃圾。"
   L.OPT_LOSS_WARNINGS = "丢掉保留物品前警告"
   L.OPT_LOSS_WARNINGS_TIP = "当你摧毁或卖掉一件 KeepOrSell 会保留的物品（任务物品、材料、你标记过的、职业物品、工具、装备方案里的），聊天框和屏幕上会提示原因。Scrap 自己垃圾名单上的物品不提示。"
   L.WARN_DELETE = "你在摧毁 %s！"

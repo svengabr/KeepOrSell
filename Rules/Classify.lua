@@ -137,7 +137,7 @@ end
 -- say "Locked" (clams, boxes): each takes its own bag slot even when
 -- Baganator shows them stacked, so they go to the Open group to be opened
 -- kept = the player marked the item to keep (Keep.lua); equipSet = this copy is saved in an equipment set;
--- both are kept no matter what, after the quest checks
+-- both are kept no matter what: a mark right after the quest log, an equipment set after all quest checks
 -- Returns {kind = "quest" | "open" | "profession" | "ah" | "junk" | "disenchant" | nil, reason, priceReason, needsPrice}.
 -- For "disenchant" also {disenchant, bound, forSkill}: forSkill = worth it only for the skill points.
 -- Kept wearable gear also gets {disenchant}. Every verdict gets {bound, ahTrusted, ahWorth, deValue} for the
@@ -149,6 +149,8 @@ end
 -- before the profession checks, a category rule after them. Pure.
 local function Decide(facts, db)
   if facts.quest == "open" or facts.quest == "done" then return {kind = "quest", reason = facts.quest} end
+  -- the player's mark beats every quest not in the log yet: the item is kept, but stays out of the quest group
+  if facts.kept then return {reason = "kept"} end
   if db.questie and facts.questie then return {kind = "quest", reason = "questie", quest = facts.questie} end
   if db.questie and facts.learned then return {kind = "quest", reason = "learned", quest = facts.learned} end
   -- a quest item stays unless every quest the player could do with it is done; besides the quest item
@@ -171,7 +173,6 @@ local function Decide(facts, db)
   if questItem and not doneQuestItem then
     return {kind = "quest", reason = "questitem", quest = questFor and questFor.name and questFor or nil}
   end
-  if facts.kept then return {reason = "kept"} end
   if facts.equipSet then return {reason = "equipset"} end
   if key then return {reason = "key"} end
   if repeatable then return {reason = "repeatable"} end
