@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.30.0
 
 - Items you put on Scrap's junk list yourself no longer sit in the AuctionHouse or Disenchant group, whatever they would bring there. They count as junk, and the tooltip says "Junk – you marked it in Scrap". Quest items, reagents you need, keep marks and everything else KeepOrSell keeps stay in their group.
 
