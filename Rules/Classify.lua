@@ -138,6 +138,8 @@ end
 -- Baganator shows them stacked, so they go to the Open group to be opened
 -- kept = the player marked the item to keep (Keep.lua); equipSet = this copy is saved in an equipment set;
 -- both are kept no matter what: a mark right after the quest log, an equipment set after all quest checks
+-- markedJunk = the player put the item on Scrap's junk list: junk (reason "marked") instead of auction house or
+-- disenchant, whatever the prices; what KeepOrSell keeps (ns.IsKeepVerdict) and items to open stay in their group
 -- Returns {kind = "quest" | "open" | "profession" | "ah" | "junk" | "disenchant" | nil, reason, priceReason, needsPrice}.
 -- For "disenchant" also {disenchant, bound, forSkill}: forSkill = worth it only for the skill points.
 -- Kept wearable gear also gets {disenchant}. Every verdict gets {bound, ahTrusted, ahWorth, deValue} for the
@@ -197,9 +199,12 @@ local function Decide(facts, db)
   end
   if not verdict then verdict = BuiltInVerdict(facts, db, priceClass, priceReason, isGear, doneQuestItem, questFor) end
   if reward and not verdict.kind and not verdict.reason and not verdict.needsPrice then verdict.reason = "usable" end
+  -- the player put it on Scrap's junk list: they don't want to auction or disenchant it, whatever it would bring
+  local marked = facts.markedJunk and not ns.IsKeepVerdict(verdict)
+  if marked then verdict = {kind = "junk", reason = "marked"} end
 
   -- an enchanter may get more out of an item that would be sold, auctioned or kept only for a missing price
-  local disenchant = db.disenchant and facts.disenchant
+  local disenchant = not marked and db.disenchant and facts.disenchant
   local disposable = verdict.kind == "junk" or verdict.kind == "ah"
     or (verdict.needsPrice and verdict.reason == "unusable")
   if not verdict.kind and verdict.reason == "wearable" and not verdict.needsPrice then
@@ -387,6 +392,11 @@ local function DrinkName()
   return drinkName or nil
 end
 
+-- true if the player put the item on Scrap's junk list; what Scrap's automatic calls junk is not in there
+local function IsMarkedJunk(itemID)
+  return Scrap and type(Scrap.junk) == "table" and Scrap.junk[itemID] == true or false
+end
+
 -- Gathers the facts for an item; location (ItemLocation) is optional and makes "bound" exact
 function ns.ItemFacts(itemID, itemLink, location)
   local _, _, _, equipLoc, _, classID, subclassID = C_Item.GetItemInfoInstant(itemID)
@@ -427,6 +437,7 @@ function ns.ItemFacts(itemID, itemLink, location)
     disenchant = DisenchantFacts(itemID, itemLink, classID),
     openable = ns.IsOpenable(fromTooltip.lines, ITEM_OPENABLE, LOCKED, HasLoot(location)),
     kept = ns.IsKept(itemID),
+    markedJunk = IsMarkedJunk(itemID),
     equipSet = InEquipmentSet(location),
   }
 end
@@ -461,6 +472,7 @@ function ns.Classify(itemID, itemLink, location)
   if now - cacheTime > CACHE_SECONDS then cache, cacheTime = {}, now end
   local key = tostring(itemLink or itemID) .. (IsBound(itemLink, location) and "|bound" or "")
     .. (InEquipmentSet(location) and "|set" or "")
+    .. (IsMarkedJunk(itemID) and "|junk" or "")
     -- the deposit per item depends on how many copies go into one auction
     .. "|" .. tostring(C_Item and C_Item.GetItemCount and C_Item.GetItemCount(itemLink or itemID) or 1)
   if cache[key] then return cache[key] end

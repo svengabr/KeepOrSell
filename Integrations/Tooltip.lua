@@ -211,7 +211,7 @@ function ns.TooltipText(verdict, prices, db, slots, unstacked)
     text = WithNote(Headline(L.TIP_AH, reason == "unusable" and L.TIP_UNUSABLE or nil, UselessText(verdict), filterText),
       PriceNote(prices, verdict, db))
   elseif kind == "junk" then
-    local why = reason == "plain" and L.TIP_PLAIN or UselessText(verdict)
+    local why = reason == "plain" and L.TIP_PLAIN or reason == "marked" and L.TIP_MARKED or UselessText(verdict)
       or (reason == "unusable" or reason == "unusable_bound") and L.TIP_UNUSABLE or nil
     -- soulbound junk goes to the vendor whatever the prices say
     local note = not verdict.bound and PriceNote(prices, verdict, db) or nil

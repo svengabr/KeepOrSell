@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Items you put on Scrap's junk list yourself no longer sit in the AuctionHouse or Disenchant group, whatever they would bring there. They count as junk, and the tooltip says "Junk – you marked it in Scrap". Quest items, reagents you need, keep marks and everything else KeepOrSell keeps stay in their group.
+
 ## 0.29.0
 
 - Items you marked with Alt+Right-click stay in their normal Baganator category even when an upcoming quest needs them, so healing potions wanted for "Liquid Stone" no longer sit in the Quest group, away from your mana potions. They are still never junk, auction house or disenchant, and once the quest is in your log they join the Quest group. Asked for on CurseForge.

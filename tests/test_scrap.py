@@ -84,6 +84,31 @@ class ScrapTests(unittest.TestCase):
         self.rt.execute("Scrap.junk[1] = true")
         self.assertTrue(self.is_junk(1))
 
+    def test_marked_junk_leaves_the_auction_house_group(self):
+        self.assertEqual(self.ns.Classify(3, "link3").kind, "ah")
+        # the mark counts at once, although the decision above is cached
+        self.rt.execute("Scrap.junk[3] = true")
+        verdict = self.ns.Classify(3, "link3")
+        self.assertEqual((verdict.kind, verdict.reason), ("junk", "marked"))
+        self.rt.execute("Scrap.junk[3] = false")
+        self.assertEqual(self.ns.Classify(3, "link3").kind, "ah")
+
+    def test_scrap_automatic_is_no_mark(self):
+        self.rt.execute("AUTO[3] = true")
+        self.assertEqual(self.ns.Classify(3, "link3").kind, "ah")
+
+    def test_toggling_a_mark_refreshes(self):
+        self.rt.execute("""
+          Scrap.ToggleJunk = function(self, id) self.junk[id] = true end
+          hooksecurefunc = function(t, name, f)
+            local original = t[name]
+            t[name] = function(...) original(...); f(...) end
+          end""")
+        self.ns.SettingsChanged = self.rt.eval("function() REFRESHED = true end")
+        self.ns.HookScrap()
+        self.rt.execute("Scrap:ToggleJunk(3)")
+        self.assertTrue(self.rt.eval("REFRESHED"))
+
     def test_user_marked_not_junk_respected(self):
         self.rt.execute("Scrap.junk[4] = false")
         self.assertFalse(self.is_junk(4))

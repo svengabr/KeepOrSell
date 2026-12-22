@@ -181,6 +181,7 @@ local L = {
   TIP_GREY_VENDOR = "(grey: auction price ignored)",
   TIP_BELOW_DEPOSIT = "(an unsold auction costs %s deposit)",
   TIP_PLAIN = "plain gear",
+  TIP_MARKED = "you marked it in Scrap",
   TIP_TOOL = "profession tool",
   TIP_CLASS_ITEM = "your class needs it",
   TIP_USABLE = "quest reward with a use effect",
@@ -486,6 +487,7 @@ if GetLocale and GetLocale() == "deDE" then
   L.TIP_GREY_VENDOR = "(grau: Auktionspreis ignoriert)"
   L.TIP_BELOW_DEPOSIT = "(eine unverkaufte Auktion kostet %s Einzahlung)"
   L.TIP_PLAIN = "einfache Ausrüstung"
+  L.TIP_MARKED = "von dir in Scrap markiert"
   L.TIP_TOOL = "Berufswerkzeug"
   L.TIP_CLASS_ITEM = "braucht deine Klasse"
   L.TIP_USABLE = "Questbelohnung mit Benutzen-Effekt"
@@ -784,6 +786,7 @@ if GetLocale and GetLocale() == "zhCN" then
   L.TIP_GREY_VENDOR = "（灰色：不看拍卖价）"
   L.TIP_BELOW_DEPOSIT = "（流拍一次要交 %s 保管费）"
   L.TIP_PLAIN = "普通装备"
+  L.TIP_MARKED = "你在 Scrap 里标记的"
   L.TIP_TOOL = "专业工具"
   L.TIP_CLASS_ITEM = "你的职业需要"
   L.TIP_USABLE = "带使用效果的任务奖励"

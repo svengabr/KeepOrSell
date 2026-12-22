@@ -42,4 +42,8 @@ function ns.HookScrap()
     if ns.ShouldScrap(id, ...) then return true end
     return junk
   end
+  -- a new mark moves the item out of the AuctionHouse or Disenchant group (Classify.lua), or back
+  if hooksecurefunc and Scrap.ToggleJunk then
+    hooksecurefunc(Scrap, "ToggleJunk", function() ns.SettingsChanged() end)
+  end
 end

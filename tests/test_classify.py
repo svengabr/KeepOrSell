@@ -1,7 +1,7 @@
 """Tests for the shared item decision (Gear.lua, Classify.lua)."""
 import unittest
 
-from addon import load
+from addon import CORE_FILES, load
 
 WEAPON, ARMOR = 2, 4
 SWORD1H, POLEARM, STAFF, WAND = 7, 6, 10, 19
@@ -599,6 +599,43 @@ class DecideTests(unittest.TestCase):
         self.assertIsNone(self.kind(**dict(self.LINEN, quest=None)))
         self.set_filter(categories=['{class = 7, group = "junk"}'])
         self.assertIsNone(self.kind(prices=self.CHEAP, **dict(self.LINEN, quest=None)))
+
+
+class MarkedJunkTests(unittest.TestCase):
+    """Items on the player's own junk list in Scrap."""
+    AH_PRICE = {"ah": 1000, "vendor": 100}
+    decide = DecideTests.decide
+
+    def setUp(self):
+        self.rt, self.ns = load(CORE_FILES + ("Disenchant.lua",))
+        self.db = self.rt.eval("KeepOrSellDB")
+
+    def marked(self, **facts):
+        verdict = self.decide(markedJunk=True, **facts)
+        return verdict.kind, verdict.reason
+
+    def test_mark_beats_auction_house(self):
+        self.assertEqual(self.marked(classID=0, prices=self.AH_PRICE), ("junk", "marked"))
+        self.assertEqual(self.marked(classID=ARMOR, equipLoc="INVTYPE_CHEST", prices=self.AH_PRICE), ("junk", "marked"))
+
+    def test_mark_beats_disenchant(self):
+        self.db.disenchant = True
+        disenchant = self.rt.eval("{outcomes = {}, value = 5000}")
+        facts = dict(classID=ARMOR, equipLoc="INVTYPE_CHEST", prices=self.AH_PRICE, disenchant=disenchant)
+        self.assertEqual(self.decide(**facts).kind, "disenchant")
+        self.assertEqual(self.marked(**facts), ("junk", "marked"))
+
+    def test_mark_without_price(self):
+        self.assertEqual(self.marked(classID=7), ("junk", "marked"))
+
+    def test_mark_on_an_item_forever_added(self):
+        self.assertEqual(self.marked(classID=0, newItem=True), ("junk", "marked"))
+
+    def test_what_is_kept_stays(self):
+        self.assertEqual(self.marked(quest="open"), ("quest", "open"))
+        self.assertEqual(self.marked(kept=True), (None, "kept"))
+        self.assertEqual(self.marked(tool=True), (None, "tool"))
+        self.assertEqual(self.marked(classID=7, reagent=True)[0], "profession")
 
 
 class ClassRestrictionTests(unittest.TestCase):

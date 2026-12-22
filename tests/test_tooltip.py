@@ -119,6 +119,11 @@ class TooltipTests(unittest.TestCase):
         text = self.ns.TooltipText(verdict, self.rt.eval("{ah = 200, vendor = 68}"), self.rt.eval("KeepOrSellDB"))
         self.assertTrue(text.endswith("Junk – plain gear (grey: auction price ignored)"), text)
 
+    def test_marked_junk(self):
+        verdict = self.rt.eval('{kind = "junk", reason = "marked", ahWorth = true}')
+        text = self.ns.TooltipText(verdict, self.rt.eval("{ah = 200, vendor = 68}"), self.rt.eval("KeepOrSellDB"))
+        self.assertTrue(text.endswith("Junk – you marked it in Scrap"), text)
+
     def test_open(self):
         verdict = self.rt.eval('{kind = "open"}')
         db = self.rt.eval("KeepOrSellDB")
